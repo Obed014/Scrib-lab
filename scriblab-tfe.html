@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scrib-Lab — Accompagnement de Travaux de Fin d'Études</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2A44;
+    --ink-soft:#4B5670;
+    --paper:#F1ECE0;
+    --paper-alt:#E7E0CE;
+    --paper-deep:#DED5BC;
+    --burgundy:#7A2432;
+    --burgundy-soft:#9C4652;
+    --gold:#A67C2E;
+    --forest:#3B5347;
+    --line:#C9BFA3;
+    --display: 'Fraunces', serif;
+    --body: 'Source Serif 4', serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --hand: 'Caveat', cursive;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--burgundy);color:var(--paper);}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(241,236,224,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1120px;margin:0 auto;}
+  .brand{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:0.3px;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .brand span.mark{color:var(--burgundy);font-style:italic;}
+  .nav-links{display:flex;gap:34px;list-style:none;font-family:var(--mono);font-size:13px;letter-spacing:0.04em;text-transform:uppercase;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);position:relative;padding-bottom:3px;transition:color .2s;}
+  .nav-links a:hover{color:var(--burgundy);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--burgundy);transition:width .25s;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--mono);font-size:13px;letter-spacing:.03em;
+    border:1px solid var(--ink);padding:9px 18px;text-decoration:none;
+    transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper);}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:100px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.15fr 0.85fr;gap:64px;align-items:start;}
+  .eyebrow{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--burgundy);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"§";font-family:var(--display);font-size:16px;}
+  h1{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(38px,5vw,58px);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:28px;
+  }
+  .strike{
+    position:relative;color:var(--ink-soft);
+  }
+  .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:2.5px;
+    background:var(--burgundy);transform:rotate(-1.5deg);
+  }
+  .correction{
+    font-family:var(--hand);
+    color:var(--burgundy);
+    font-size:1.15em;
+    font-weight:600;
+    display:inline-block;
+    transform:rotate(-2deg) translateY(-3px);
+    margin-left:6px;
+  }
+  .hero p.lead{
+    font-size:18.5px;color:var(--ink-soft);max-width:52ch;margin-bottom:36px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px;}
+  .btn-primary{
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);padding:15px 26px;text-decoration:none;
+    display:inline-block;transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--burgundy);}
+  .btn-ghost{
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;
+    border:1px solid var(--ink);padding:14px 26px;text-decoration:none;color:var(--ink);
+    transition:border-color .2s,color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--burgundy);color:var(--burgundy);}
+  .stat-row{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px;}
+  .stat-row div{display:flex;flex-direction:column;}
+  .stat-num{font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);}
+  .stat-label{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);letter-spacing:.03em;text-transform:uppercase;margin-top:4px;}
+
+  /* margin note card */
+  .margin-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    padding:30px 28px;
+    position:relative;
+    margin-top:12px;
+  }
+  .margin-card::before{
+    content:"NOTE DE RELECTEUR";
+    position:absolute;top:-11px;left:24px;background:var(--paper);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--burgundy);padding:0 8px;
+  }
+  .margin-card p{font-size:15px;color:var(--ink-soft);margin-bottom:14px;}
+  .margin-card p:last-child{margin-bottom:0;}
+  .margin-card .signature{
+    font-family:var(--hand);font-size:20px;color:var(--burgundy);margin-top:10px;
+  }
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid var(--forest);color:var(--forest);
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 12px;transform:rotate(-3deg);margin-top:18px;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;border-top:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  h2{
+    font-family:var(--display);font-weight:600;font-size:clamp(28px,3.4vw,38px);
+    line-height:1.15;letter-spacing:-0.01em;
+  }
+  .section-head p{color:var(--ink-soft);margin-top:16px;font-size:16.5px;max-width:56ch;}
+
+  /* ---------- POURQUOI ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .why-item{background:var(--paper);padding:36px 30px;}
+  .why-item .glyph{font-family:var(--display);font-style:italic;font-size:26px;color:var(--burgundy);margin-bottom:16px;display:block;}
+  .why-item h3{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:10px;}
+  .why-item p{color:var(--ink-soft);font-size:15px;}
+
+  /* ---------- METHODE (timeline) ---------- */
+  .timeline{position:relative;padding-left:2px;}
+  .tl-item{
+    display:grid;grid-template-columns:70px 1fr;gap:26px;
+    padding:28px 0;border-top:1px solid var(--line);
+  }
+  .tl-item:first-child{border-top:none;}
+  .tl-num{font-family:var(--mono);font-size:13px;color:var(--gold);padding-top:4px;}
+  .tl-body h3{font-family:var(--display);font-weight:600;font-size:20px;margin-bottom:8px;}
+  .tl-body p{color:var(--ink-soft);font-size:15.5px;max-width:62ch;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .service-card{
+    background:var(--paper-alt);border:1px solid var(--line);padding:34px 28px;
+    display:flex;flex-direction:column;
+  }
+  .service-card .tag{font-family:var(--mono);font-size:11px;color:var(--burgundy);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;}
+  .service-card h3{font-family:var(--display);font-weight:600;font-size:21px;margin-bottom:12px;}
+  .service-card p{color:var(--ink-soft);font-size:15px;flex-grow:1;}
+  .service-card ul{margin-top:16px;padding-left:0;list-style:none;}
+  .service-card li{font-size:14px;color:var(--ink-soft);padding-left:18px;position:relative;margin-bottom:8px;}
+  .service-card li::before{content:"—";position:absolute;left:0;color:var(--gold);}
+
+  /* ---------- DEONTOLOGIE ---------- */
+  .deonto{
+    background:var(--ink);color:var(--paper);
+  }
+  .deonto .wrap{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:center;}
+  .deonto .eyebrow{color:var(--gold);}
+  .deonto h2{color:var(--paper);}
+  .deonto p{color:#C9CEDB;font-size:16px;margin-top:18px;}
+  .deonto-box{
+    border:1px solid rgba(241,236,224,0.25);padding:32px;
+  }
+  .deonto-box .lead-line{font-family:var(--display);font-style:italic;font-size:20px;margin-bottom:18px;color:var(--paper);}
+  .deonto-box ul{list-style:none;}
+  .deonto-box li{
+    font-size:14.5px;color:#C9CEDB;padding:12px 0;border-top:1px solid rgba(241,236,224,0.15);
+    display:flex;gap:12px;
+  }
+  .deonto-box li:first-child{border-top:none;padding-top:0;}
+  .deonto-box li::before{content:"✓";color:var(--gold);font-family:var(--mono);flex-shrink:0;}
+
+  /* ---------- TEMOIGNAGES ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .testi{background:var(--paper);border:1px solid var(--line);padding:30px 26px;position:relative;}
+  .testi .quote-mark{font-family:var(--display);font-size:44px;color:var(--gold);line-height:1;display:block;margin-bottom:8px;}
+  .testi p.txt{font-size:15px;color:var(--ink-soft);font-style:italic;margin-bottom:20px;}
+  .testi .who{font-family:var(--mono);font-size:12.5px;color:var(--ink);letter-spacing:.02em;}
+  .testi .who span{display:block;color:var(--ink-soft);font-size:11.5px;margin-top:2px;}
+
+  /* ---------- TARIFS ---------- */
+  .pricing-note{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;
+    border:1px solid var(--line);padding:36px;background:var(--paper-alt);
+  }
+  .pricing-note .left h3{font-family:var(--display);font-size:22px;font-weight:600;margin-bottom:10px;}
+  .pricing-note .left p{color:var(--ink-soft);font-size:15px;max-width:48ch;}
+  .price-tag{text-align:right;}
+  .price-tag .amount{font-family:var(--display);font-size:15px;color:var(--burgundy);font-style:italic;}
+
+  /* ---------- CONTACT ---------- */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .contact h2{margin-bottom:20px;}
+  .contact-line{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid var(--line);}
+  .contact-line:last-child{border-bottom:1px solid var(--line);}
+  .contact-line .k{font-family:var(--mono);font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;width:110px;flex-shrink:0;}
+  .contact-line .v{font-size:16px;}
+  .contact-line .v a{text-decoration:none;border-bottom:1px solid var(--burgundy);}
+  .contact-form{display:flex;flex-direction:column;gap:14px;}
+  .contact-form input,.contact-form textarea,.contact-form select{
+    font-family:var(--body);font-size:15px;background:var(--paper-alt);border:1px solid var(--line);
+    padding:13px 14px;color:var(--ink);
+  }
+  .contact-form label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:-6px;}
+  .contact-form button{
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;
+    background:var(--burgundy);color:var(--paper);padding:15px;border:none;cursor:pointer;margin-top:6px;
+    transition:background .2s;
+  }
+  .contact-form button:hover{background:var(--ink);}
+
+  footer{border-top:1px solid var(--line);padding:44px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .brand{font-size:17px;}
+  footer .fine{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+
+  /* fade-in on scroll */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .deonto .wrap{grid-template-columns:1fr;}
+    .contact .wrap{grid-template-columns:1fr;}
+    .nav-links{position:fixed;top:64px;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;
+      border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s;padding:8px 32px;}
+    .nav-links.open{transform:translateY(0);}
+    .nav-links a{display:block;padding:16px 0;border-top:1px solid var(--line);}
+    .nav-links a:first-child{border-top:none;}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .stat-row{gap:26px;}
+    .pricing-note{flex-direction:column;align-items:flex-start;}
+    .price-tag{text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav>
+    <div class="brand">Scrib-Lab <span class="mark">TFE</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#deontologie">Déontologie</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Demander un devis</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Accompagnement académique — Port-au-Prince, Haïti</div>
+      <h1>Un mémoire <span class="strike">correct</span><span class="correction">convaincant.</span><br>De la problématique à la soutenance.</h1>
+      <p class="lead">Scrib-Lab met des professionnels expérimentés au service de votre travail de fin d'études : cadrage méthodologique, relecture approfondie et correction linguistique — sans jamais écrire à votre place.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Prendre rendez-vous</a>
+        <a href="#methode" class="btn-ghost">Voir notre méthode</a>
+      </div>
+      <div class="stat-row">
+        <div><span class="stat-num">200+</span><span class="stat-label">Mémoires accompagnés</span></div>
+        <div><span class="stat-num">12</span><span class="stat-label">Domaines d'études</span></div>
+        <div><span class="stat-num">48h</span><span class="stat-label">Délai de première lecture</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="margin-card">
+        <p>« Le plan tient debout, mais la problématique mérite d'être resserrée en une seule phrase. Voir suggestion en page 2. »</p>
+        <p>Ce type d'annotation, vous le recevrez à chaque étape — jamais un texte réécrit à votre place, toujours un chemin clair pour l'améliorer vous-même.</p>
+        <div class="signature">— L'équipe éditoriale</div>
+        <div class="stamp">Intégrité académique respectée</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pourquoi nous choisir</div>
+      <h2>Chaque mémoire est confié à quelqu'un qui connaît réellement le sujet.</h2>
+      <p>Pas de généraliste qui corrige tout et n'importe quoi : un correcteur du même champ disciplinaire que le vôtre, à chaque fois.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <span class="glyph">01.</span>
+        <h3>Expertise sectorielle</h3>
+        <p>Droit, gestion, santé, ingénierie, sciences sociales — votre texte est lu par quelqu'un formé dans votre domaine, pas par un correcteur généraliste.</p>
+      </div>
+      <div class="why-item">
+        <span class="glyph">02.</span>
+        <h3>Confidentialité</h3>
+        <p>Vos données et votre texte restent protégés du premier contact à la remise finale, conformément au droit d'auteur.</p>
+      </div>
+      <div class="why-item">
+        <span class="glyph">03.</span>
+        <h3>Tarification claire</h3>
+        <p>Un devis détaillé avant toute prestation. Aucun frais caché, aucune surprise à la facturation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Notre méthode</div>
+      <h2>Cinq étapes, dans l'ordre où elles comptent réellement.</h2>
+      <p>Nous n'intervenons jamais en désordre : chaque étape s'appuie sur celle qui précède.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-num">01</div>
+        <div class="tl-body">
+          <h3>Cadrage de la problématique</h3>
+          <p>Nous vous aidons à formuler une question de recherche précise, réaliste et défendable devant un jury.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">02</div>
+        <div class="tl-body">
+          <h3>Construction du plan</h3>
+          <p>Structure logique du mémoire, articulation des parties, cohérence entre objectifs et méthodologie annoncée.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">03</div>
+        <div class="tl-body">
+          <h3>Rédaction accompagnée</h3>
+          <p>Vous rédigez ; nous conseillons sur la clarté de l'argumentation, chapitre après chapitre.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">04</div>
+        <div class="tl-body">
+          <h3>Relecture approfondie</h3>
+          <p>Vérification de la cohérence interne, des transitions et de la solidité de l'argumentation.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">05</div>
+        <div class="tl-body">
+          <h3>Correction et mise en page</h3>
+          <p>Orthographe, syntaxe, normes de citation et mise en page conforme aux exigences de votre établissement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Nos services</div>
+      <h2>Trois prestations, un seul objectif : un mémoire qui tient devant un jury.</h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="tag">Service 1</div>
+        <h3>Conseil méthodologique</h3>
+        <p>Du choix de la problématique à la structuration du plan, nous orientons vos décisions sans les prendre à votre place.</p>
+        <ul>
+          <li>Cadrage de la question de recherche</li>
+          <li>Choix du cadre théorique</li>
+          <li>Construction du plan détaillé</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="tag">Service 2</div>
+        <h3>Relecture approfondie</h3>
+        <p>Un travail de fond sur la cohérence interne du texte, pour le rendre plus rigoureux et plus lisible.</p>
+        <ul>
+          <li>Cohérence de l'argumentation</li>
+          <li>Solidité des transitions</li>
+          <li>Annotations explicatives, page par page</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="tag">Service 3</div>
+        <h3>Correction &amp; mise en page</h3>
+        <p>Correction linguistique complète et mise en forme conforme aux standards académiques attendus.</p>
+        <ul>
+          <li>Orthographe, grammaire, syntaxe</li>
+          <li>Normes de citation et bibliographie</li>
+          <li>Mise en page finale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deontologie" class="deonto">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Notre engagement</div>
+      <h2>Nous améliorons votre texte. Nous ne le remplaçons pas.</h2>
+      <p>Un mémoire de fin d'études engage votre nom et votre diplôme. Notre rôle s'arrête là où commence votre propre rédaction : nous conseillons, relisons et corrigeons — la pensée et la plume restent les vôtres.</p>
+    </div>
+    <div class="deonto-box reveal">
+      <div class="lead-line">Ce que nous garantissons, par écrit, dans chaque contrat.</div>
+      <ul>
+        <li>Aucun chapitre n'est rédigé intégralement par notre équipe à la place de l'étudiant.</li>
+        <li>Toutes nos recommandations respectent les règles anti-plagiat de votre établissement.</li>
+        <li>Vos documents et données personnelles ne sont ni partagés ni réutilisés.</li>
+        <li>Le droit d'auteur sur votre texte vous appartient intégralement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="temoignages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Retours d'étudiants</div>
+      <h2>Ce qu'en disent ceux qui ont soutenu leur mémoire.</h2>
+      <p>Exemples représentatifs de retours reçus — à remplacer par vos propres témoignages une fois collectés.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi">
+        <span class="quote-mark">”</span>
+        <p class="txt">Ma problématique était floue depuis des mois. Une seule séance de cadrage a suffi à la rendre défendable.</p>
+        <div class="who">Widlyne P.<span>Licence en Gestion, 2025</span></div>
+      </div>
+      <div class="testi">
+        <span class="quote-mark">”</span>
+        <p class="txt">Les annotations en marge m'ont appris à repérer mes propres incohérences — pas juste à les corriger une fois.</p>
+        <div class="who">Jean-Rony D.<span>Licence en Droit, 2024</span></div>
+      </div>
+      <div class="testi">
+        <span class="quote-mark">”</span>
+        <p class="txt">Correction rigoureuse, délais respectés, et surtout une vraie explication derrière chaque remarque.</p>
+        <div class="who">Nadège L.<span>Sciences Infirmières, 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Tarifs</div>
+      <h2>Un prix adapté à la taille et à la complexité de votre mémoire.</h2>
+    </div>
+    <div class="pricing-note reveal">
+      <div class="left">
+        <h3>Devis personnalisé, sous 24h</h3>
+        <p>Le tarif dépend du domaine d'études, du nombre de pages et des services choisis (conseil, relecture, correction). Aucun engagement avant réception du devis.</p>
+      </div>
+      <div class="price-tag">
+        <div class="amount">Envoyez votre plan ou votre chapitre pour un devis exact.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Contact</div>
+      <h2>Parlons de votre mémoire.</h2>
+      <div class="contact-line"><span class="k">Téléphone</span><span class="v"><a href="tel:+50944628736">+509 4462 8736</a> / <a href="tel:+50944624955">4462 4955</a></span></div>
+      <div class="contact-line"><span class="k">Email</span><span class="v"><a href="mailto:contact@scrib-lab.ht">contact@scrib-lab.ht</a></span></div>
+      <div class="contact-line"><span class="k">Zone</span><span class="v">Port-au-Prince, Haïti — accompagnement à distance disponible</span></div>
+      <div class="contact-line"><span class="k">Horaires</span><span class="v">Lundi – Samedi, 8h – 17h</span></div>
+    </div>
+    <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('Formulaire de démonstration — à connecter à votre messagerie.');">
+      <label for="name">Nom complet</label>
+      <input id="name" type="text" placeholder="Votre nom" required>
+      <label for="domain">Domaine d'études</label>
+      <select id="domain">
+        <option>Droit</option>
+        <option>Gestion / Économie</option>
+        <option>Sciences infirmières / Santé</option>
+        <option>Ingénierie</option>
+        <option>Sciences sociales</option>
+        <option>Autre</option>
+      </select>
+      <label for="msg">Décrivez votre besoin</label>
+      <textarea id="msg" rows="4" placeholder="Ex : relecture de 3 chapitres, aide à la problématique..."></textarea>
+      <button type="submit">Envoyer la demande</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Scrib-Lab <span class="mark" style="color:var(--burgundy);font-style:italic;">TFE</span></div>
+    <div class="fine">© 2026 Scrib-Lab — Conseil, relecture et correction académique.</div>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
